@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh; margin: 0; padding: 28px 16px;
+  display: grid; place-items: center;
+  background: #f2f5fb; color: #17243a;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.quiz {
+  width: min(100%, 650px); padding: clamp(22px, 5vw, 42px);
+  background: #fff; border: 1px solid #e1e7f0; border-radius: 20px;
+  box-shadow: 0 18px 48px rgba(23,36,58,.08);
+}
+.eyebrow { margin: 0 0 8px; color: #5368d8; font-size: .75rem; font-weight: 800; letter-spacing: .13em; }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.15; }
+.intro { color: #65738a; margin: 12px 0 26px; }
+.progress-row { display:flex; justify-content:space-between; gap:12px; color:#65738a; font-size:.9rem; }
+.progress-track { height:8px; margin:9px 0 28px; overflow:hidden; border-radius:99px; background:#e9edf5; }
+#progress-bar { width:0; height:100%; background:#5368d8; transition:width .2s ease; }
+h2 { margin:0 0 18px; font-size:1.35rem; }
+.answers { display:grid; gap:11px; }
+.answer {
+  width:100%; padding:13px 16px; text-align:left; border:1px solid #d9e0eb;
+  border-radius:11px; background:#fff; color:#17243a; font:inherit; cursor:pointer;
+}
+.answer:hover:not(:disabled) { border-color:#5368d8; background:#f7f8ff; }
+.answer:disabled { cursor:default; opacity:1; }
+.answer.correct { border-color:#23845a; background:#eaf7f0; color:#17633f; }
+.answer.incorrect { border-color:#c44b58; background:#fff0f1; color:#922e3a; }
+.feedback { min-height:1.7em; margin:18px 0; color:#536178; font-weight:600; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; }
+button#next, .secondary {
+  padding:11px 18px; border:0; border-radius:10px; background:#263c75;
+  color:white; font:inherit; font-weight:700; cursor:pointer;
+}
+button#next:disabled { cursor:not-allowed; opacity:.45; }
+.secondary { background:#e9edf5; color:#26344d; }
+.score { margin:20px 0 0; font-size:1.2rem; font-weight:800; color:#263c75; }
+[hidden] { display:none !important; }
+:focus-visible { outline:3px solid #1d70a5; outline-offset:3px; }
+@media (max-width:420px) {
+  body { padding:12px; }
+  .quiz { padding:22px 17px; border-radius:14px; }
+  .progress-row { font-size:.82rem; }
+}
